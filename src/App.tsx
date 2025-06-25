@@ -1,34 +1,246 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from "react"
+import { preguntas, opcionesRespuesta } from "./data/preguntas"
+import { evaluarRespuestas, calcularPorcentajes, obtenerPerfil } from "./utils/evaluacion"
+import { randomizarPreguntas } from "./utils/randomizar"
+import ComparadorCarreras from "./components/ComparadorCarreras"
+import ContactoPsicologa from "./components/ContactoPsicologa"
+import type { ResultadoTest, Pregunta } from "./types"
+import "./App.css"
+
+interface ResultadoExtendido extends ResultadoTest {
+  porcentajes: Record<string, number>
+  perfilDetalle: any
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [respuestas, setRespuestas] = useState<Record<string, number>>({})
+  const [resultado, setResultado] = useState<ResultadoExtendido | null>(null)
+  const [mostrandoResultado, setMostrandoResultado] = useState(false)
+  const [preguntasRandomizadas, setPreguntasRandomizadas] = useState<Pregunta[]>([])
+  const [seccionActual, setSeccionActual] = useState<"test" | "comparador" | "contacto">("test")
+
+  // Randomizar preguntas al cargar la aplicación
+  useEffect(() => {
+    const preguntasRandom = randomizarPreguntas(preguntas)
+    setPreguntasRandomizadas(preguntasRandom)
+  }, [])
+
+  const manejarRespuesta = (preguntaId: string, valor: number) => {
+    setRespuestas((prev) => ({
+      ...prev,
+      [preguntaId]: valor,
+    }))
+  }
+
+  const finalizarTest = () => {
+    const resultadoTest = evaluarRespuestas(respuestas)
+    const porcentajes = calcularPorcentajes(resultadoTest.puntajes)
+    const perfilDetalle = obtenerPerfil(resultadoTest.perfilPrincipal)
+
+    setResultado({
+      ...resultadoTest,
+      porcentajes,
+      perfilDetalle,
+    })
+    setMostrandoResultado(true)
+  }
+
+  const reiniciarTest = () => {
+    setRespuestas({})
+    setResultado(null)
+    setMostrandoResultado(false)
+    // Randomizar preguntas nuevamente
+    const preguntasRandom = randomizarPreguntas(preguntas)
+    setPreguntasRandomizadas(preguntasRandom)
+  }
+
+  const testCompleto = Object.keys(respuestas).length === preguntasRandomizadas.length
+
+  if (seccionActual === "comparador") {
+    return (
+      <div className="app-container">
+        <nav className="navegacion">
+          <button onClick={() => setSeccionActual("test")} className="nav-btn">
+            Test Vocacional
+          </button>
+          <button onClick={() => setSeccionActual("comparador")} className="nav-btn active">
+            Comparar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
+            Contacto Psicóloga
+          </button>
+        </nav>
+        <ComparadorCarreras />
+      </div>
+    )
+  }
+
+  if (seccionActual === "contacto") {
+    return (
+      <div className="app-container">
+        <nav className="navegacion">
+          <button onClick={() => setSeccionActual("test")} className="nav-btn">
+            Test Vocacional
+          </button>
+          <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+            Comparar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("contacto")} className="nav-btn active">
+            Contacto Psicóloga
+          </button>
+        </nav>
+        <ContactoPsicologa />
+      </div>
+    )
+  }
+
+  if (mostrandoResultado && resultado) {
+    return (
+      <div className="app-container">
+        <nav className="navegacion">
+          <button onClick={() => setSeccionActual("test")} className="nav-btn active">
+            Test Vocacional
+          </button>
+          <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+            Comparar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
+            Contacto Psicóloga
+          </button>
+        </nav>
+
+        <div className="resultado-container">
+          <h1>Resultado de tu Test Vocacional</h1>
+
+          {resultado.perfilesEmpatados && resultado.perfilesEmpatados.length > 1 ? (
+            <div className="empate-container">
+              <h2>¡Tienes un empate!</h2>
+              <p>Tus perfiles principales son:</p>
+              {resultado.perfilesEmpatados.map((perfilId) => {
+                const perfil = obtenerPerfil(perfilId)
+                return (
+                  <div key={perfilId} className="perfil-empatado">
+                    <h3>{perfil?.nombre}</h3>
+                    <p>{perfil?.descripcion}</p>
+                    <p>
+                      <strong>Afinidad: {resultado.porcentajes[perfilId]}%</strong>
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="perfil-principal">
+              <h2>{resultado.perfilDetalle?.nombre}</h2>
+              <p>{resultado.perfilDetalle?.descripcion}</p>
+              <p>
+                <strong>Afinidad: {resultado.porcentajes[resultado.perfilPrincipal]}%</strong>
+              </p>
+            </div>
+          )}
+
+          <div className="carreras-recomendadas">
+            <h3>Carreras Recomendadas:</h3>
+            <ul>
+              {resultado.carrerasRecomendadas.map((carrera, index) => (
+                <li key={index}>
+                  <strong>{carrera.nombre}</strong> - {carrera.universidad}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="todos-puntajes">
+            <h3>Todos tus puntajes:</h3>
+            {Object.entries(resultado.porcentajes).map(([perfilId, porcentaje]) => {
+              const perfil = obtenerPerfil(perfilId)
+              return (
+                <div key={perfilId} className="puntaje-perfil">
+                  <span>
+                    {perfil?.nombre}: {porcentaje}%
+                  </span>
+                  <div className="barra-progreso">
+                    <div className="progreso" style={{ width: `${porcentaje}%` }}></div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="acciones-resultado">
+            <button onClick={reiniciarTest} className="btn-reiniciar">
+              Hacer test nuevamente
+            </button>
+            <button onClick={() => setSeccionActual("comparador")} className="btn-comparar">
+              Comparar carreras
+            </button>
+            <button onClick={() => setSeccionActual("contacto")} className="btn-contacto">
+              Consultar psicóloga
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+    <div className="app-container">
+      <nav className="navegacion">
+        <button onClick={() => setSeccionActual("test")} className="nav-btn active">
+          Test Vocacional
         </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
+        <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+          Comparar Carreras
+        </button>
+        <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
+          Contacto Psicóloga
+        </button>
+      </nav>
+
+      <div className="test-container">
+        <h1>Test Vocacional</h1>
+        <div className="progreso-general">
+          <p>
+            Progreso: {Object.keys(respuestas).length} / {preguntasRandomizadas.length}
+          </p>
+          <div className="barra-progreso">
+            <div
+              className="progreso"
+              style={{ width: `${(Object.keys(respuestas).length / preguntasRandomizadas.length) * 100}%` }}
+            ></div>
+          </div>
+        </div>
+
+        <div className="preguntas-container">
+          {preguntasRandomizadas.map((pregunta, index) => (
+            <div key={pregunta.id} className="pregunta-card">
+              <h3>Pregunta {index + 1}</h3>
+              <p>{pregunta.texto}</p>
+
+              <div className="opciones">
+                {opcionesRespuesta.map((opcion) => (
+                  <button
+                    key={opcion.valor}
+                    className={`opcion ${respuestas[pregunta.id] === opcion.valor ? "seleccionada" : ""}`}
+                    onClick={() => manejarRespuesta(pregunta.id, opcion.valor)}
+                  >
+                    {opcion.texto}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {testCompleto && (
+          <div className="finalizar-container">
+            <button onClick={finalizarTest} className="btn-finalizar">
+              Ver Resultados
+            </button>
+          </div>
+        )}
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 

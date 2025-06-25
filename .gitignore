@@ -1,38 +1,24 @@
-# Dependencias
-node_modules/
-.pnpm/
-.yarn/
-dist/
-
-# Archivos de compilación de Vite
-.vite/
-
-# Archivos de configuración del sistema
-.DS_Store
-Thumbs.db
-
-# Archivos de logs
+# Logs
+logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# Ambiente local
-.env
-.env.*.local
+node_modules
+dist
+dist-ssr
+*.local
 
-# Salida de TypeScript
-*.tsbuildinfo
-
-# Configuración de VS Code
-.vscode/
-
-# Archivos temporales
-*.log
-*.tmp
-
-# Coverage reports
-coverage/
-
-# Archivos de sistema de Git
-.git/
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
