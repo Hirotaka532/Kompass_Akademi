@@ -99,7 +99,7 @@ function App() {
             Comparar Carreras
           </button>
           <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
-            Contacto Psicóloga
+            Contacto jksdjak
           </button>
         </nav>
 
