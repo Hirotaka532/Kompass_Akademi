@@ -5,7 +5,7 @@ import { randomizarPreguntas } from "./utils/randomizar"
 import ComparadorCarreras from "./components/ComparadorCarreras"
 import ContactoPsicologa from "./components/ContactoPsicologa"
 import type { ResultadoTest, Pregunta } from "./types"
-import './components/PaginaBienvenida.css'
+import "./components/PaginaBienvenida.css"
 import "./App.css"
 import PaginaBienvenida from "./components/PaginaBienvenida"
 
@@ -20,7 +20,7 @@ function App() {
   const [mostrandoResultado, setMostrandoResultado] = useState(false)
   const [preguntasRandomizadas, setPreguntasRandomizadas] = useState<Pregunta[]>([])
   const [seccionActual, setSeccionActual] = useState<"test" | "comparador" | "contacto">("test")
-  
+
   const [mostrandoBienvenida, setMostrandoBienvenida] = useState(true)
 
   // Randomizar preguntas al cargar la aplicación
@@ -75,21 +75,23 @@ function App() {
   }
 
   const volverAInicio = () => {
-      setMostrandoBienvenida(true)
-      setMostrandoResultado(false)
-    }
+    setMostrandoBienvenida(true)
+    setMostrandoResultado(false)
+  }
 
   const testCompleto = Object.keys(respuestas).length === preguntasRandomizadas.length
 
-    if (mostrandoBienvenida) {
-      return <PaginaBienvenida onIniciarTest={irATest} onIrAComparador={irAComparador}
-      onIrAContacto={irAContacto} />
-    }
+  if (mostrandoBienvenida) {
+    return <PaginaBienvenida onIniciarTest={irATest} onIrAComparador={irAComparador} onIrAContacto={irAContacto} />
+  }
 
   if (seccionActual === "comparador") {
     return (
       <div className="app-container">
         <nav className="navegacion">
+          <button onClick={volverAInicio} className="nav-btn">
+            Volver al Inicio
+          </button>
           <button onClick={() => setSeccionActual("test")} className="nav-btn">
             Test Vocacional
           </button>
@@ -109,6 +111,9 @@ function App() {
     return (
       <div className="app-container">
         <nav className="navegacion">
+          <button onClick={volverAInicio} className="nav-btn">
+            Volver al Inicio
+          </button>
           <button onClick={() => setSeccionActual("test")} className="nav-btn">
             Test Vocacional
           </button>
@@ -128,6 +133,9 @@ function App() {
     return (
       <div className="app-container">
         <nav className="navegacion">
+          <button onClick={volverAInicio} className="nav-btn">
+            Volver al Inicio
+          </button>
           <button onClick={() => setSeccionActual("test")} className="nav-btn active">
             Test Vocacional
           </button>

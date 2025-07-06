@@ -100,7 +100,7 @@ export default function ComparadorCarreras() {
                     <strong>Demanda Laboral</strong>
                   </td>
                   <td>
-                    <span className={`demanda ${carreraA.demandaLaboral.toLowerCase().replace("-", "")}`}>
+                    <span className={`demanda ${carreraA.demandaLaboral.toLowerCase().replace(/\s/g, "-")}`}>
                       {carreraA.demandaLaboral}
                     </span>
                   </td>

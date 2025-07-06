@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { BsCheckCircle } from "react-icons/bs";
 import { GiBookshelf } from "react-icons/gi";
@@ -22,7 +20,7 @@ const PaginaBienvenida: React.FC<PaginaBienvenidaProps> = ({
   return (
     <div className="bienvenida-container">
       <header className="bienvenida-header">
-        <h1 className="titulo-principal">Kompas Akademi</h1>
+        <h1 className="titulo-principal">Kompass Akademi</h1>
         <p className="subtitulo">Tu brújula hacia el futuro acádemico</p>
       </header>
 
@@ -42,8 +40,8 @@ const PaginaBienvenida: React.FC<PaginaBienvenidaProps> = ({
               <div className="icono">
                 <GiBookshelf />
               </div>
-              <h3>Test personalizado</h3>
-              <p>Pregunatas diseñadas para conocer tus verdaderos intereses</p>
+              <h3>Test Personalizado</h3>
+              <p>Preguntas diseñadas para conocer tus verdaderos intereses</p>
             </div>
 
             <div className="caracteristica">

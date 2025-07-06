@@ -30,6 +30,7 @@
   margin: 0.5rem 0 0 0;
   opacity: 0.9;
   font-weight: 300;
+  color: #1F2937; /* Aplicando color de la paleta */
 }
 
 .bienvenida-main {
@@ -47,6 +48,7 @@
   font-size: 2.5rem;
   margin-bottom: 1rem;
   font-weight: 600;
+  color: #355C7D; /* Aplicando color principal de la paleta */
 }
 
 .hero-descripcion {
@@ -55,6 +57,7 @@
   max-width: 600px;
   margin: 0 auto 3rem auto;
   opacity: 0.9;
+  color: #1F2937; /* Color más suave para descripción */
 }
 
 .caracteristicas {
@@ -65,34 +68,38 @@
 }
 
 .caracteristica {
-  background: rgba(255, 255, 255, 0.1);
+  background: #ffffffc5;
   padding: 2rem;
   border-radius: 15px;
   text-align: center;
   backdrop-filter: blur(10px);
-  border: 1px solid #1F2937;
+  border: 1px solid rgba(31, 41, 55, 0.2); /* Borde más sutil */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .caracteristica:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(31, 41, 55, 0.2);
+  box-shadow: 0 10px 25px rgba(53, 92, 125, 0.2); /* Sombra con color de la paleta */
+  border-color: #8BC6A8; /* Borde hover con color de la paleta */
 }
 
 .icono {
   font-size: 5rem;
   margin-bottom: -2.8rem;
+  color: #1F2937; /* Color para los íconos */
 }
 
 .caracteristica h3 {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
   font-weight: 600;
+  color: #355C7D; /* Títulos con color principal */
 }
 
 .caracteristica p {
   opacity: 0.8;
   line-height: 1.5;
+  color: #1F2937; /* Texto descriptivo */
 }
 
 .acciones-principales {
@@ -126,6 +133,7 @@
 .btn-principal:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 35px rgba(53, 92, 125, 0.4);
+  background: linear-gradient(45deg, #8BC6A8, #355C7D); /* Gradiente invertido en hover */
 }
 
 .botones-secundarios {
@@ -136,9 +144,9 @@
 }
 
 .btn-secundario {
-  background: rgba(255, 255, 255, 0.2);
-  color: #111827;
-  border: 2px solid #1F2937;
+  background: #ffffffc5;
+  color: #355C7D; /* Color del texto de la paleta */
+  border: 2px solid #8BC6A8; /* Borde con color de la paleta */
   padding: 1rem 2rem;
   font-size: 1.1rem;
   font-weight: 500;
@@ -152,9 +160,10 @@
 }
 
 .btn-secundario:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: #1F2937;
+  background: rgba(139, 198, 168, 0.2); /* Fondo hover con color de la paleta */
+  border-color: #355C7D; /* Cambio de color del borde */
   transform: translateY(-2px);
+  color: #111827; /* Color más oscuro en hover */
 }
 
 .btn-icono {
@@ -172,17 +181,23 @@
 }
 
 .info-card {
-  background: rgba(255, 255, 255, 0.1);
+  background: #ffffffc5;
   padding: 2rem;
   border-radius: 15px;
   backdrop-filter: blur(10px);
-  border: 1px solid #1F2937;
+  border: 1px solid rgba(31, 41, 55, 0.2); /* Borde más sutil */
+}
+
+.info-card:hover {
+  border-color: #8BC6A8; /* Borde hover */
+  transition: border-color 0.3s ease;
 }
 
 .info-card h3 {
   font-size: 1.4rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
+  color: #355C7D; /* Títulos con color principal */
 }
 
 .pasos {
@@ -194,9 +209,10 @@
 .pasos li {
   counter-increment: step-counter;
   margin-bottom: 1rem;
-  padding-left: 2.5rem;
+  padding-left: 2rem;
   position: relative;
   line-height: 1.5;
+  color: #1F2937; /* Color del texto */
 }
 
 .pasos li::before {
@@ -204,16 +220,16 @@
   position: absolute;
   left: 0;
   top: 0;
-  background: #355C7D;
+  background: linear-gradient(45deg, #355C7D, #8BC6A8); /* Gradiente en lugar de color sólido */
   color: white;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 1.2rem;
+  height: 1.2rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
 }
 
 .beneficios {
@@ -227,6 +243,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  color: #1F2937; /* Color del texto */
 }
 
 /* Responsive Design */
