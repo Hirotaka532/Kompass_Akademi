@@ -4,21 +4,30 @@ import { perfiles } from "../data/carreras"
 import { GiBookshelf, GiGraduateCap } from "react-icons/gi"
 import { HiOutlineSearch, HiOutlineFilter } from "react-icons/hi"
 import { MdSchool } from "react-icons/md"
+import { carrerasDetalladas, type CarreraDetallada } from "../data/comparador" // Importar CarreraDetallada
 
-interface Carrera {
+// Interfaz para los elementos de la grilla (más ligera)
+interface CarreraGridItem {
   nombre: string
   universidad: string
   area: string
   perfilId: string
 }
 
-const ViewCarreras: React.FC = () => {
+interface ViewCarrerasProps {
+  onCompararCarrera: (carrera: { nombre: string; universidad: string }) => void
+}
+
+const ViewCarreras: React.FC<ViewCarrerasProps> = ({ onCompararCarrera }) => {
   const [filtroArea, setFiltroArea] = useState<string>("todas")
   const [busqueda, setBusqueda] = useState<string>("")
+  // El estado para la carrera seleccionada en el modal ahora es de tipo CarreraDetallada
+  const [carreraSeleccionada, setCarreraSeleccionada] = useState<CarreraDetallada | null>(null)
 
-  // Extraer todas las carreras de los perfiles
-  const todasLasCarreras: Carrera[] = useMemo(() => {
-    const carreras: Carrera[] = []
+  const cerrarModal = () => setCarreraSeleccionada(null)
+
+  const todasLasCarreras: CarreraGridItem[] = useMemo(() => {
+    const carreras: CarreraGridItem[] = []
     perfiles.forEach((perfil) => {
       perfil.carreras.forEach((carrera) => {
         carreras.push({
@@ -32,22 +41,17 @@ const ViewCarreras: React.FC = () => {
     return carreras
   }, [])
 
-  // Obtener áreas únicas para el filtro
   const areas = useMemo(() => {
-    const areasUnicas = [...new Set(todasLasCarreras.map((carrera) => carrera.area))]
-    return areasUnicas
+    return [...new Set(todasLasCarreras.map((carrera) => carrera.area))]
   }, [todasLasCarreras])
 
-  // Filtrar carreras según búsqueda y área
   const carrerasFiltradas = useMemo(() => {
     let carreras = todasLasCarreras
 
-    // Filtrar por área
     if (filtroArea !== "todas") {
       carreras = carreras.filter((carrera) => carrera.area === filtroArea)
     }
 
-    // Filtrar por búsqueda
     if (busqueda.trim()) {
       carreras = carreras.filter(
         (carrera) =>
@@ -59,20 +63,18 @@ const ViewCarreras: React.FC = () => {
     return carreras
   }, [todasLasCarreras, filtroArea, busqueda])
 
-  // Agrupar carreras por universidad para mostrar estadísticas
   const universidades = useMemo(() => {
-    const unis = [...new Set(todasLasCarreras.map((carrera) => carrera.universidad))]
-    return unis
+    return [...new Set(todasLasCarreras.map((carrera) => carrera.universidad))]
   }, [todasLasCarreras])
 
   const getAreaColor = (area: string) => {
     const colores = {
       "Perfil Tecno-Analítico": "#355C7D",
-      "Perfil Tecno-Físico": "#8BC6A8",
-      "Perfil Gestión-Negocios": "#1F2937",
+      "Perfil Tecno-Físico": "#355C7D",
+      "Perfil Gestión-Negocios": "#355C7D",
       "Perfil Salud-Bienestar Social": "#355C7D",
-      "Perfil Educativo-Pedagógico": "#8BC6A8",
-      "Perfil Legal-Social": "#1F2937",
+      "Perfil Educativo-Pedagógico": "#355C7D",
+      "Perfil Legal-Social": "#355C7D",
     }
     return colores[area as keyof typeof colores] || "#355C7D"
   }
@@ -89,7 +91,6 @@ const ViewCarreras: React.FC = () => {
         </p>
       </div>
 
-      {/* Estadísticas rápidas */}
       <div className="estadisticas-rapidas">
         <div className="stat-card">
           <GiGraduateCap className="stat-icon" />
@@ -114,13 +115,12 @@ const ViewCarreras: React.FC = () => {
         </div>
       </div>
 
-      {/* Controles de filtrado */}
       <div className="controles-filtrado">
         <div className="buscador">
           <HiOutlineSearch className="icono-busqueda" />
           <input
             type="text"
-            placeholder="Buscar carrera o universidad..."
+            placeholder="Buscar Carrera o Universidad..."
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             className="input-busqueda"
@@ -140,19 +140,18 @@ const ViewCarreras: React.FC = () => {
         </div>
       </div>
 
-      {/* Resultados */}
       <div className="resultados-info">
         <p>
           Mostrando <strong>{carrerasFiltradas.length}</strong> de <strong>{todasLasCarreras.length}</strong> carreras
           {filtroArea !== "todas" && (
             <span className="filtro-activo">
+              {" "}
               en <strong>{filtroArea.replace("Perfil ", "")}</strong>
             </span>
           )}
         </p>
       </div>
 
-      {/* Grid de carreras */}
       <div className="carreras-grid">
         {carrerasFiltradas.length > 0 ? (
           carrerasFiltradas.map((carrera, index) => (
@@ -175,8 +174,21 @@ const ViewCarreras: React.FC = () => {
               </div>
 
               <div className="carrera-actions">
-                <button className="btn-ver-detalle">Ver Detalles</button>
-                <button className="btn-comparar">Comparar</button>
+                <button
+                  className="btn-ver-detalle"
+                  onClick={() => {
+                    // Buscar la información detallada de la carrera
+                    const detailedCarrera = carrerasDetalladas.find(
+                      (cd) => cd.nombre === carrera.nombre && cd.universidad === carrera.universidad,
+                    )
+                    setCarreraSeleccionada(detailedCarrera || null)
+                  }}
+                >
+                  Ver Detalles
+                </button>
+                <button className="btn-comparar" onClick={() => onCompararCarrera(carrera)}>
+                  Comparar
+                </button>
               </div>
             </div>
           ))
@@ -197,6 +209,30 @@ const ViewCarreras: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Modal flotante al hacer clic en "Ver Detalles" */}
+      {carreraSeleccionada && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h2>{carreraSeleccionada.nombre}</h2>
+            <p>
+              <strong>Universidad:</strong> {carreraSeleccionada.universidad}
+            </p>
+            <p>
+              <strong>Duración:</strong> {carreraSeleccionada.duracion}
+            </p>
+            <p>
+              <strong>Campo Laboral:</strong> {carreraSeleccionada.campoLaboral}
+            </p>
+            <p>
+              <strong>Descripción:</strong> {carreraSeleccionada.descripcion}
+            </p>
+            <button onClick={cerrarModal} className="btn-cerrar">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

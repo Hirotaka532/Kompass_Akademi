@@ -43,6 +43,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
+  justify-content: center; /* Añadido para centrar las tarjetas */
 }
 
 .stat-card {
@@ -150,7 +151,7 @@
 .select-filtro:focus {
   outline: none;
   border-color: #8bc6a8;
-  box-shadow: 0 0 0 3px rgba(139, 198, 168, 0.1);
+  box-shadow: 0 0 0 2px rgba(139, 198, 168, 0.2);
 }
 
 /* Información de resultados */
@@ -159,7 +160,6 @@
   padding: 1rem;
   background: rgba(139, 198, 168, 0.1);
   border-radius: 8px;
-  border-left: 4px solid #8bc6a8;
 }
 
 .resultados-info p {
@@ -332,5 +332,71 @@
 
   .carrera-actions {
     flex-direction: column;
+  }
+}
+
+/* Modal flotante */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(31, 41, 55, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 0.3s ease-out;
+  position: relative;
+  text-align: center;
+}
+
+.modal-content h2 {
+  color: #355c7d;
+  margin-bottom: 1rem;
+}
+
+.modal-content p {
+  color: #1f2937;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.btn-cerrar {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(45deg, #355c7d, #8bc6a8);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-cerrar:hover {
+  background: linear-gradient(45deg, #8bc6a8, #355c7d);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

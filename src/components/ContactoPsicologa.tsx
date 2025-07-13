@@ -1,7 +1,12 @@
 import type React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import type { Universidad } from "../data/universidades" // Importar la interfaz Universidad
 
-export default function ContactoPsicologa() {
+interface ContactoPsicologaProps {
+  universidadContexto?: Universidad | null // Nueva prop opcional
+}
+
+export default function ContactoPsicologa({ universidadContexto }: ContactoPsicologaProps) {
   const [formData, setFormData] = useState({
     nombre: "",
     correo: "",
@@ -9,6 +14,18 @@ export default function ContactoPsicologa() {
     mensaje: "",
   })
   const [enviado, setEnviado] = useState(false)
+
+  // Efecto para pre-llenar el mensaje si viene de una universidad
+  useEffect(() => {
+    if (universidadContexto) {
+      setFormData((prev) => ({
+        ...prev,
+        mensaje: `Hola Dra. María, me gustaría una consulta sobre la universidad ${universidadContexto.nombreCompleto} (${universidadContexto.nombre}).`,
+      }))
+    } else {
+      setFormData((prev) => ({ ...prev, mensaje: "" })) // Limpiar si no hay contexto
+    }
+  }, [universidadContexto])
 
   const manejarCambio = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({

@@ -1,0 +1,656 @@
+/* Contenedor principal */
+.explorador-universidades {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Encabezado de la sección */
+.explorador-header {
+  text-align: center;
+  margin-bottom: 3rem; /* Ajustado de 2rem a 3rem */
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem; /* Ajustado de 0.75rem a 1rem */
+  margin-bottom: 1rem; /* Ajustado de 0.5rem a 1rem */
+}
+
+.icono-titulo {
+  height: 2.5rem; /* Ajustado de 2rem a 2.5rem */
+  width: 2.5rem; /* Ajustado de 2rem a 2.5rem */
+  color: #355c7d; /* Cambiado de #3b82f6 */
+}
+
+.explorador-header h1 {
+  font-size: 2.5rem; /* Ajustado de 2.25rem a 2.5rem */
+  font-weight: 700;
+  color: #355c7d; /* Cambiado de #1f2937 */
+  margin: 0; /* Añadido */
+}
+
+.descripcion-seccion {
+  color: #1f2937; /* Cambiado de #6b7280 */
+  max-width: 600px; /* Ajustado de 48rem a 600px */
+  margin: 0 auto;
+  font-size: 1.2rem; /* Ajustado de 1.125rem a 1.2rem */
+  line-height: 1.6; /* Añadido */
+}
+
+/* Estadísticas rápidas */
+.estadisticas-rapidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Ajustado minmax de 180px a 200px */
+  gap: 1.5rem; /* Ajustado de 1rem a 1.5rem */
+  margin-bottom: 3rem; /* Ajustado de 2rem a 3rem */
+  justify-content: center; /* Centra los elementos en el grid */
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem; /* Ajustado de 1rem a 1.5rem */
+  border-radius: 12px; /* Ajustado de 0.5rem a 12px */
+  background-color: #ffffff;
+  border: 1px solid rgba(31, 41, 55, 0.1); /* Cambiado de box-shadow */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); /* Cambiado de box-shadow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Añadido */
+}
+
+.stat-card:hover {
+  transform: translateY(-2px); /* Añadido */
+  box-shadow: 0 4px 12px rgba(53, 92, 125, 0.1); /* Añadido */
+}
+
+.stat-icon {
+  height: 2rem; /* Ajustado de 1.5rem a 2rem */
+  width: 2rem; /* Ajustado de 1.5rem a 2rem */
+  color: #8bc6a8; /* Cambiado de #3b82f6 */
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-numero {
+  font-size: 1.8rem; /* Ajustado de 1.5rem a 1.8rem */
+  font-weight: 700;
+  color: #355c7d; /* Cambiado de #1f2937 */
+  line-height: 1; /* Añadido */
+}
+
+.stat-label {
+  font-size: 0.9rem; /* Ajustado de 0.875rem a 0.9rem */
+  color: #1f2937; /* Cambiado de #6b7280 */
+  font-weight: 500; /* Añadido */
+}
+
+/* Controles de filtrado */
+.controles-filtrado {
+  display: grid; /* Cambiado de flex */
+  grid-template-columns: 1fr auto; /* Cambiado de flex-direction y justify-content */
+  gap: 1.5rem; /* Ajustado de 1rem a 1.5rem */
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .controles-filtrado {
+    grid-template-columns: 1fr auto; /* Mantener para desktop */
+  }
+}
+
+.buscador {
+  position: relative;
+  display: flex; /* Añadido */
+  align-items: center; /* Añadido */
+  flex: 1;
+  width: 100%;
+  max-width: none; /* Eliminado max-w-md */
+}
+
+.icono-busqueda {
+  position: absolute;
+  left: 1rem; /* Ajustado de 0.75rem a 1rem */
+  top: 50%; /* Añadido */
+  transform: translateY(-50%); /* Añadido */
+  height: 1.25rem;
+  width: 1.25rem;
+  color: #8bc6a8; /* Cambiado de #6b7280 */
+  z-index: 1; /* Añadido */
+}
+
+.input-busqueda {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem; /* Ajustado padding-left y padding-top/bottom */
+  border: 1px solid rgba(31, 41, 55, 0.2); /* Cambiado de #d1d5db */
+  border-radius: 8px; /* Ajustado de 0.375rem a 8px */
+  font-size: 1rem; /* Ajustado de 1rem */
+  background: white; /* Añadido */
+  color: #1f2937; /* Cambiado de #1f2937 */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Añadido */
+  outline: none;
+}
+
+.input-busqueda:focus {
+  border-color: #8bc6a8; /* Cambiado de #3b82f6 */
+  box-shadow: 0 0 0 3px rgba(139, 198, 168, 0.1); /* Cambiado de rgba(59, 130, 246, 0.25) */
+}
+
+.filtros-container {
+  display: flex;
+  flex-direction: row; /* Cambiado de column a row */
+  gap: 1rem;
+  width: auto; /* Cambiado de 100% a auto */
+}
+
+@media (min-width: 768px) {
+  .filtros-container {
+    flex-direction: row;
+    width: auto;
+  }
+}
+
+.filtro-tipo,
+.filtro-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%; /* Mantener para mobile */
+}
+
+.icono-filtro {
+  position: absolute;
+  left: 1rem; /* Ajustado de 0.75rem a 1rem */
+  top: 50%; /* Añadido */
+  transform: translateY(-50%); /* Añadido */
+  height: 1.25rem;
+  width: 1.25rem;
+  color: #355c7d; /* Cambiado de #6b7280 */
+}
+
+.select-filtro {
+  padding: 0.75rem 1rem 0.75rem 3rem; /* Ajustado padding-left y padding-top/bottom */
+  border: 1px solid rgba(31, 41, 55, 0.2); /* Cambiado de #d1d5db */
+  border-radius: 8px; /* Ajustado de 0.375rem a 8px */
+  font-size: 1rem; /* Ajustado de 1rem */
+  background: white; /* Añadido */
+  color: #1f2937; /* Cambiado de #1f2937 */
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+  outline: none;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.select-filtro:focus {
+  border-color: #8bc6a8;
+  box-shadow: 0 0 0 3px rgba(139, 198, 168, 0.1);
+}
+
+/* Información de resultados */
+.resultados-info {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(139, 198, 168, 0.1);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.resultados-info p {
+  margin: 0;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .resultados-info {
+    text-align: left;
+  }
+}
+
+.resultados-info strong {
+  color: #1f2937;
+}
+
+.filtro-activo {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  color: #355c7d;
+}
+
+/* Grid de universidades */
+.universidades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Changed from auto-fit to 2 columns */
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .universidades-grid {
+    grid-template-columns: repeat(2, 1fr); /* Ensure 2 columns on medium screens */
+  }
+}
+
+.universidad-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 12px; /* Ajustado de 0.5rem a 12px */
+  border: 1px solid rgba(31, 41, 55, 0.1); /* Cambiado de box-shadow */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); /* Cambiado de box-shadow */
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Añadido */
+}
+
+.universidad-card:hover {
+  transform: translateY(-3px); /* Añadido */
+  box-shadow: 0 8px 25px rgba(53, 92, 125, 0.15); /* Añadido */
+}
+
+.universidad-header {
+  padding: 1.5rem 1.5rem 0; /* Ajustado padding */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.universidad-titulo {
+  display: flex;
+  flex-direction: column;
+}
+
+.universidad-nombre {
+  font-size: 1.5rem; /* Más grande */
+  font-weight: 700; /* Más negrita */
+  color: #355c7d;
+  margin: 0;
+}
+
+.universidad-nombre-completo {
+  font-size: 0.9rem; /* Más pequeño */
+  color: #1f2937;
+  margin-top: 0.25rem; /* Pequeño espacio debajo del nombre abreviado */
+}
+
+.tipo-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.separator-line {
+  border-top: 1px solid rgba(31, 41, 55, 0.1);
+  margin: 0 1.5rem 1rem; /* Margen para la línea de separación */
+}
+
+.universidad-info {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Información básica compacta - Ahora en una sola fila */
+.info-basica-compacta {
+  display: flex; /* Cambiado a flexbox */
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  justify-content: space-between; /* Distribuye el espacio entre los elementos */
+  gap: 0.75rem; /* Espacio entre los elementos */
+  font-size: 0.875rem;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-basis: calc(50% - 0.375rem); /* Para que haya 2 por fila en pantallas pequeñas */
+}
+
+@media (min-width: 640px) {
+  .info-item {
+    flex-basis: calc(25% - 0.5625rem); /* Para que haya 4 por fila en pantallas más grandes */
+  }
+}
+
+.info-icon {
+  height: 1rem;
+  width: 1rem;
+  color: #8bc6a8;
+}
+
+/* Descripción */
+.descripcion-universidad {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Detalles de la universidad (Tabla) */
+.detalles-universidad-box {
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #f9fafb;
+  margin-bottom: 1rem;
+}
+
+.detalles-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detalles-table tr {
+  border-bottom: 1px solid rgba(31, 41, 55, 0.05); /* Línea más suave entre filas */
+}
+
+.detalles-table tr:last-child {
+  border-bottom: none; /* Sin borde en la última fila */
+}
+
+.detalles-table td {
+  padding: 0.75rem 0; /* Espaciado interno de las celdas */
+  vertical-align: top; /* Alinea el contenido arriba */
+}
+
+.table-aspecto {
+  width: 35%; /* Ancho para la columna de aspecto */
+  font-weight: 600;
+  color: #355c7d;
+  font-size: 0.95rem;
+}
+
+.table-detalle {
+  width: 65%; /* Ancho para la columna de detalle */
+  color: #1f2937;
+  font-size: 0.9rem;
+}
+
+.detalles-table h4 {
+  margin: 0; /* Eliminar margen predeterminado de h4 */
+  font-size: inherit; /* Heredar tamaño de fuente de la celda */
+  font-weight: inherit; /* Heredar peso de fuente de la celda */
+}
+
+.nucleos-lista,
+.fortalezas-lista-detallada {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nucleos-lista .nucleo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.nucleos-mas {
+  font-size: 0.75rem;
+  color: #355c7d;
+}
+
+.areas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.area-item {
+  background-color: rgba(139, 198, 168, 0.1);
+  color: #355c7d;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+}
+
+.fortalezas-lista-detallada li {
+  margin-left: 1.25rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.fortalezas-lista-detallada li::before {
+  content: "•";
+  color: #8bc6a8;
+  position: absolute;
+  left: -1rem;
+}
+
+/* Información de costos */
+.costos-info-detallada {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(31, 41, 55, 0.1);
+}
+
+.costos-info-detallada h4 {
+  font-weight: 600;
+  color: #355c7d;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.costos-contenido {
+  font-size: 0.875rem;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.costos-descripcion {
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.costo-detalle strong {
+  font-weight: 600;
+}
+
+/* Contacto y acciones */
+.universidad-contacto {
+  padding: 1.5rem 1.5rem 0;
+  border-top: 1px solid rgba(31, 41, 55, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contacto-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+.contacto-icon {
+  height: 1rem;
+  width: 1rem;
+  color: #8bc6a8;
+}
+
+.universidad-contacto a {
+  color: #355c7d;
+  text-decoration: none;
+}
+
+.universidad-contacto a:hover {
+  text-decoration: underline;
+}
+
+.universidad-actions {
+  padding: 1.5rem;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .universidad-actions {
+    flex-direction: row;
+  }
+}
+
+.btn-ver-carreras,
+.btn-contactar,
+.btn-limpiar-filtros {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-ver-carreras {
+  background: linear-gradient(45deg, #355c7d, #8bc6a8);
+  color: white;
+}
+
+.btn-ver-carreras:hover {
+  background: linear-gradient(45deg, #8bc6a8, #355c7d);
+  transform: translateY(-1px);
+}
+
+.btn-contactar {
+  background: rgba(139, 198, 168, 0.1);
+  color: #355c7d;
+  border: 1px solid rgba(139, 198, 168, 0.3);
+}
+
+.btn-contactar:hover {
+  background: rgba(139, 198, 168, 0.2);
+  border-color: #8bc6a8;
+  color: #355c7d;
+}
+
+/* Sin resultados */
+.sin-resultados {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  color: #1f2937;
+}
+
+.icono-sin-resultados {
+  height: 4rem;
+  width: 4rem;
+  margin-bottom: 1rem;
+  color: #8bc6a8;
+}
+
+.sin-resultados h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #355c7d;
+}
+
+.sin-resultados p {
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+.btn-limpiar-filtros {
+  background: linear-gradient(45deg, #355c7d, #8bc6a8);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-limpiar-filtros:hover {
+  background: linear-gradient(45deg, #8bc6a8, #355c7d);
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .controles-filtrado {
+    grid-template-columns: 1fr;
+  }
+
+  .estadisticas-rapidas {
+    grid-template-columns: 1fr;
+  }
+
+  .universidades-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .universidad-actions {
+    flex-direction: column;
+  }
+
+  .info-item {
+    flex-basis: 100%; /* En pantallas muy pequeñas, cada ítem en su propia línea */
+  }
+}
+
+@media (min-width: 640px) {
+  .explorador-universidades {
+    padding: 2rem 1.5rem;
+  }
+  .estadisticas-rapidas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filtros-container {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .explorador-universidades {
+    padding: 2rem 2rem;
+  }
+  .estadisticas-rapidas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .universidades-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* .universidad-detalles {
+    grid-template-columns: repeat(2, 1fr);
+  } */
+}
+
+@media (min-width: 1024px) {
+  .estadisticas-rapidas {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

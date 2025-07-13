@@ -8,6 +8,12 @@ import type { ResultadoTest, Pregunta } from "./types"
 import "./components/PaginaBienvenida.css"
 import "./App.css"
 import PaginaBienvenida from "./components/PaginaBienvenida"
+import ViewCarreras from "./components/ViewCarreras"
+import "./components/ViewCarreras.css"
+import ViewUni from "./components/ViewUni"
+import "./components/ViewUni.css"
+import { carrerasDetalladas, type CarreraDetallada } from "./data/comparador"
+import type { Universidad } from "./data/universidades" // Importar la interfaz Universidad
 
 interface ResultadoExtendido extends ResultadoTest {
   porcentajes: Record<string, number>
@@ -19,9 +25,12 @@ function App() {
   const [resultado, setResultado] = useState<ResultadoExtendido | null>(null)
   const [mostrandoResultado, setMostrandoResultado] = useState(false)
   const [preguntasRandomizadas, setPreguntasRandomizadas] = useState<Pregunta[]>([])
-  const [seccionActual, setSeccionActual] = useState<"test" | "comparador" | "contacto">("test")
-
+  const [seccionActual, setSeccionActual] = useState<"test" | "comparador" | "contacto" | "explorar" | "universidades">(
+    "test",
+  )
   const [mostrandoBienvenida, setMostrandoBienvenida] = useState(true)
+  const [carreraParaComparar, setCarreraParaComparar] = useState<CarreraDetallada | null>(null)
+  const [universidadParaContacto, setUniversidadParaContacto] = useState<Universidad | null>(null) // Nuevo estado para la universidad en contacto
 
   // Randomizar preguntas al cargar la aplicación
   useEffect(() => {
@@ -65,13 +74,40 @@ function App() {
   }
 
   const irAComparador = () => {
+    setCarreraParaComparar(null) // Clear any pre-selected career
+    setMostrandoBienvenida(false)
+    setSeccionActual("comparador")
+  }
+
+  const irAComparadorConCarrera = (carrera: { nombre: string; universidad: string }) => {
+    const detailedCarrera = carrerasDetalladas.find(
+      (cd) => cd.nombre === carrera.nombre && cd.universidad === carrera.universidad,
+    )
+    setCarreraParaComparar(detailedCarrera || null)
     setMostrandoBienvenida(false)
     setSeccionActual("comparador")
   }
 
   const irAContacto = () => {
+    setUniversidadParaContacto(null) // Clear any pre-selected university
     setMostrandoBienvenida(false)
     setSeccionActual("contacto")
+  }
+
+  const irAContactoConUniversidad = (universidad: Universidad) => {
+    setUniversidadParaContacto(universidad)
+    setMostrandoBienvenida(false)
+    setSeccionActual("contacto")
+  }
+
+  const irAExplorarCarreras = () => {
+    setMostrandoBienvenida(false)
+    setSeccionActual("explorar")
+  }
+
+  const irAExplorarUniversidades = () => {
+    setMostrandoBienvenida(false)
+    setSeccionActual("universidades")
   }
 
   const volverAInicio = () => {
@@ -82,7 +118,71 @@ function App() {
   const testCompleto = Object.keys(respuestas).length === preguntasRandomizadas.length
 
   if (mostrandoBienvenida) {
-    return <PaginaBienvenida onIniciarTest={irATest} onIrAComparador={irAComparador} onIrAContacto={irAContacto} />
+    return (
+      <PaginaBienvenida
+        onIniciarTest={irATest}
+        onIrAComparador={irAComparador}
+        onIrAContacto={irAContacto}
+        onIrAExplorarCarreras={irAExplorarCarreras}
+        onIrAExplorarUniversidades={irAExplorarUniversidades}
+      />
+    )
+  }
+
+  if (seccionActual === "explorar") {
+    return (
+      <div className="app-container">
+        <nav className="navegacion">
+          <button onClick={volverAInicio} className="nav-btn">
+            Volver al Inicio
+          </button>
+          <button onClick={() => setSeccionActual("test")} className="nav-btn">
+            Test Vocacional
+          </button>
+          <button onClick={irAComparador} className="nav-btn">
+            Comparar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
+            Contacto Psicóloga
+          </button>
+          <button onClick={() => setSeccionActual("explorar")} className="nav-btn active">
+            Explorar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("universidades")} className="nav-btn">
+            Explorar Universidades
+          </button>
+        </nav>
+        <ViewCarreras onCompararCarrera={irAComparadorConCarrera} />
+      </div>
+    )
+  }
+
+  if (seccionActual === "universidades") {
+    return (
+      <div className="app-container">
+        <nav className="navegacion">
+          <button onClick={volverAInicio} className="nav-btn">
+            Volver al Inicio
+          </button>
+          <button onClick={() => setSeccionActual("test")} className="nav-btn">
+            Test Vocacional
+          </button>
+          <button onClick={irAComparador} className="nav-btn">
+            Comparar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
+            Contacto Psicóloga
+          </button>
+          <button onClick={() => setSeccionActual("explorar")} className="nav-btn">
+            Explorar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("universidades")} className="nav-btn active">
+            Explorar Universidades
+          </button>
+        </nav>
+        <ViewUni onContactarUniversidad={irAContactoConUniversidad} /> {/* Pasar la nueva prop */}
+      </div>
+    )
   }
 
   if (seccionActual === "comparador") {
@@ -95,14 +195,20 @@ function App() {
           <button onClick={() => setSeccionActual("test")} className="nav-btn">
             Test Vocacional
           </button>
-          <button onClick={() => setSeccionActual("comparador")} className="nav-btn active">
+          <button onClick={irAComparador} className="nav-btn active">
             Comparar Carreras
           </button>
           <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
             Contacto Psicóloga
           </button>
+          <button onClick={() => setSeccionActual("explorar")} className="nav-btn">
+            Explorar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("universidades")} className="nav-btn">
+            Explorar Universidades
+          </button>
         </nav>
-        <ComparadorCarreras />
+        <ComparadorCarreras carreraInicialA={carreraParaComparar} />
       </div>
     )
   }
@@ -117,14 +223,21 @@ function App() {
           <button onClick={() => setSeccionActual("test")} className="nav-btn">
             Test Vocacional
           </button>
-          <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+          <button onClick={irAComparador} className="nav-btn">
             Comparar Carreras
           </button>
           <button onClick={() => setSeccionActual("contacto")} className="nav-btn active">
             Contacto Psicóloga
           </button>
+          <button onClick={() => setSeccionActual("explorar")} className="nav-btn">
+            Explorar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("universidades")} className="nav-btn">
+            Explorar Universidades
+          </button>
         </nav>
-        <ContactoPsicologa />
+        <ContactoPsicologa universidadContexto={universidadParaContacto} />{" "}
+        {/* Pasar la universidad al componente de contacto */}
       </div>
     )
   }
@@ -139,11 +252,17 @@ function App() {
           <button onClick={() => setSeccionActual("test")} className="nav-btn active">
             Test Vocacional
           </button>
-          <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+          <button onClick={irAComparador} className="nav-btn">
             Comparar Carreras
           </button>
           <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
             Contacto Psicóloga
+          </button>
+          <button onClick={() => setSeccionActual("explorar")} className="nav-btn">
+            Explorar Carreras
+          </button>
+          <button onClick={() => setSeccionActual("universidades")} className="nav-btn">
+            Explorar Universidades
           </button>
         </nav>
 
@@ -209,11 +328,17 @@ function App() {
             <button onClick={reiniciarTest} className="btn-reiniciar">
               Hacer test nuevamente
             </button>
-            <button onClick={() => setSeccionActual("comparador")} className="btn-comparar">
+            <button onClick={irAComparador} className="btn-comparar">
               Comparar carreras
             </button>
             <button onClick={() => setSeccionActual("contacto")} className="btn-contacto">
               Consultar psicóloga
+            </button>
+            <button onClick={() => setSeccionActual("explorar")} className="btn-contacto">
+              Explorar carreras
+            </button>
+            <button onClick={() => setSeccionActual("universidades")} className="btn-contacto">
+              Explorar universidades
             </button>
           </div>
         </div>
@@ -230,11 +355,17 @@ function App() {
         <button onClick={() => setSeccionActual("test")} className="nav-btn active">
           Test Vocacional
         </button>
-        <button onClick={() => setSeccionActual("comparador")} className="nav-btn">
+        <button onClick={irAComparador} className="nav-btn">
           Comparar Carreras
         </button>
         <button onClick={() => setSeccionActual("contacto")} className="nav-btn">
           Contacto Psicóloga
+        </button>
+        <button onClick={() => setSeccionActual("explorar")} className="nav-btn">
+          Explorar Carreras
+        </button>
+        <button onClick={() => setSeccionActual("universidades")} className="nav-btn">
+          Explorar Universidades
         </button>
       </nav>
 

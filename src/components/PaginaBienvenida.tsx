@@ -5,17 +5,22 @@ import { LuArrowLeftRight } from "react-icons/lu";
 import { MdAnalytics, MdPsychologyAlt } from "react-icons/md";
 import { RxPaperPlane } from "react-icons/rx";
 import { SiHtmlacademy } from "react-icons/si";
+import { FaUniversity } from "react-icons/fa"
 
 interface PaginaBienvenidaProps {
-  onIniciarTest: () => void;
-  onIrAComparador: () => void;
-  onIrAContacto: () => void;
+  onIniciarTest: () => void
+  onIrAComparador: () => void
+  onIrAContacto: () => void
+  onIrAExplorarCarreras: () => void
+  onIrAExplorarUniversidades: () => void
 }
 
 const PaginaBienvenida: React.FC<PaginaBienvenidaProps> = ({
   onIniciarTest,
   onIrAComparador,
   onIrAContacto,
+  onIrAExplorarCarreras,
+  onIrAExplorarUniversidades,
 }) => {
   return (
     <div className="bienvenida-container">
@@ -84,6 +89,16 @@ const PaginaBienvenida: React.FC<PaginaBienvenidaProps> = ({
               <button onClick={onIrAContacto} className="btn-secundario">
                 <span className="btn-icono"><MdPsychologyAlt /></span>
                 Consultar Psicóloga
+              </button>
+              <button onClick={onIrAExplorarCarreras} className="btn-secundario">
+                <span className="btn-icono"><GiBookshelf /></span>
+                Explorar Carreras
+              </button>
+              <button onClick={onIrAExplorarUniversidades} className="btn-secundario">
+                <span className="btn-icono">
+                  <FaUniversity />
+                </span>
+                Explorar Universidades
               </button>
             </div>
           </div>

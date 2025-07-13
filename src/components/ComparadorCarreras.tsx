@@ -1,12 +1,20 @@
-"use client"
-
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { carrerasDetalladas, compararCarreras, type CarreraDetallada } from "../data/comparador"
 import Tooltip from "./Tooltip"
 
-export default function ComparadorCarreras() {
+interface ComparadorCarrerasProps {
+  carreraInicialA?: CarreraDetallada | null
+}
+
+export default function ComparadorCarreras({ carreraInicialA }: ComparadorCarrerasProps) {
   const [carreraA, setCarreraA] = useState<CarreraDetallada | null>(null)
   const [carreraB, setCarreraB] = useState<CarreraDetallada | null>(null)
+
+  useEffect(() => {
+    if (carreraInicialA && !carreraA) {
+      setCarreraA(carreraInicialA)
+    }
+  }, [carreraInicialA, carreraA])
 
   const comparacion = carreraA && carreraB ? compararCarreras(carreraA, carreraB) : null
 
@@ -113,7 +121,7 @@ export default function ComparadorCarreras() {
                 <tr>
                   <td>
                     <Tooltip content="Son áreas o habilidades base que suelen facilitar el éxito en la carrera. No son exigencias formales de ingreso, sino competencias recomendadas antes de entrar o al comenzar.">
-                      <strong style={{ cursor: "help"}}>Requisitos 🛈</strong>
+                      <strong style={{ cursor: "help" }}>Requisitos 🛈</strong>
                     </Tooltip>
                   </td>
                   <td>{carreraA.requisitos.join(", ")}</td>
@@ -144,7 +152,6 @@ export default function ComparadorCarreras() {
           </div>
         </div>
       )}
-
     </div>
   )
 }
