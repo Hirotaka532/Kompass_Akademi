@@ -83,10 +83,9 @@ Asegúrate de tener [Node.js](https://nodejs.org/) (que incluye npm) instalado e
 
 ### 1. Clonar el Repositorio
 
-\`\`\`bash
+```bash
 git clone https://github.com/Hirotaka532/Kompass_Akademi.git
 cd Kompass_Akademi
-\`\`\`
 
 Si descargaste el código como un archivo ZIP desde v0.dev, simplemente descomprime el archivo y navega a la carpeta raíz del proyecto en tu terminal.
 
