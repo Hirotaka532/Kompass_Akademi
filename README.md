@@ -1,6 +1,6 @@
 # Kompass Akademi
 
-![Kompass Akademi Logo](src/assets/logo_kompass.png)
+<img src="/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
 
 Tu brújula hacia el futuro académico.
 
@@ -22,12 +22,12 @@ Tu brújula hacia el futuro académico.
 Este proyecto fue desarrollado utilizando las siguientes tecnologías:
 
 *   **Frontend:**
-    *   **React:** ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white) Una librería de JavaScript para construir interfaces de usuario interactivas.
-    *   **TypeScript:** ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white) Un superset de JavaScript que añade tipado estático para un código más robusto.
-    *   **Vite:** ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) Un entorno de desarrollo frontend rápido y ligero.
-    *   **CSS:** ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) Para el estilizado y diseño de la interfaz de usuario.
-    *   **React Icons:** Para una amplia variedad de iconos vectoriales.
-    *   **jsPDF & jspdf-autotable:** Para la generación de documentos PDF con los resultados del test.
+    *   **React:** ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+    *   **TypeScript:** ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+    *   **Vite:** ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+    *   **CSS:** ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+    *   **React Icons:** ![React Icons](https://img.shields.io/badge/React_Icons-E63946?style=for-the-badge&logo=react-icons&logoColor=white)
+    *   **jsPDF & jspdf-autotable:** ![jsPDF](https://img.shields.io/badge/jsPDF-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
 
 ## ⚙️ Instalación y Uso
 
@@ -40,10 +40,9 @@ Asegúrate de tener [Node.js](https://nodejs.org/) (que incluye npm) instalado e
 ### 1. Clonar el Repositorio
 
 \`\`\`bash
-git clone [URL_DEL_REPOSITORIO]
-cd kompass-akademi
+git clone https://github.com/Hirotaka532/Kompass_Akademi.git
+cd Kompass_Akademi
 \`\`\`
-*(Reemplaza `[URL_DEL_REPOSITORIO]` con la URL real de tu repositorio si lo tienes en GitHub/GitLab.)*
 
 Si descargaste el código como un archivo ZIP desde v0.dev, simplemente descomprime el archivo y navega a la carpeta raíz del proyecto en tu terminal.
 
