@@ -31,15 +31,27 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 ## 🛠️ Tecnologías Utilizadas
 
+<div align="center">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" width="50"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" width="50"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="50"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="50"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="50"/>
+<img src="https://img.icons8.com/color/48/000000/pdf.png" alt="jsPDF"/>
+
+</div>
+
+<br/>
+
 Este proyecto fue desarrollado utilizando las siguientes tecnologías:
 
-*   **Frontend:**
-    *   **React:** ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white)
-    *   **TypeScript:** ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-    *   **Vite:** ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-    *   **CSS:** ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-    *   **React Icons:** ![React Icons](https://img.shields.io/badge/React_Icons-E63946?style=for-the-badge&logo=react-icons&logoColor=white)
-    *   **jsPDF & jspdf-autotable:** ![jsPDF](https://img.shields.io/badge/jsPDF-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
+- **React** para la construcción de interfaces dinámicas.
+- **TypeScript** para tipado estático y mayor robustez.
+- **Vite** como empaquetador rápido y moderno.
+- **CSS3** para el diseño visual del frontend.
+- **React Icons** para incluir íconos vectoriales fácilmente.
+- **jsPDF & jspdf-autotable** para exportar resultados en PDF.
 
 ## ⚙️ Instalación y Uso
 
