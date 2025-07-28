@@ -32,26 +32,46 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 ## 🛠️ Tecnologías Utilizadas
 
 <div align="center">
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" width="50"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" width="50"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="50"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="50"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="50"/>
-<img src="https://img.icons8.com/color/48/000000/pdf.png" alt="jsPDF"/>
-
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" width="50"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" width="50"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="Vite" width="50"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="50"/>
+  <img src="https://img.icons8.com/color/48/000000/react-native.png" alt="React Icons" width="50"/>
+  <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="jsPDF" width="50"/>
 </div>
 
 <br/>
 
-Este proyecto fue desarrollado utilizando las siguientes tecnologías:
-
-- **React** para la construcción de interfaces dinámicas.
-- **TypeScript** para tipado estático y mayor robustez.
-- **Vite** como empaquetador rápido y moderno.
-- **CSS3** para el diseño visual del frontend.
-- **React Icons** para incluir íconos vectoriales fácilmente.
-- **jsPDF & jspdf-autotable** para exportar resultados en PDF.
+<table style="width:100%; background-color:#f5f5f5; border-collapse:collapse; text-align:left;">
+  <tr>
+    <th style="padding: 8px;">Tecnología</th>
+    <th style="padding: 8px;">Descripción</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>React</strong></td>
+    <td style="padding: 8px;">Librería para construir interfaces de usuario dinámicas y reactivas.</td>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>TypeScript</strong></td>
+    <td style="padding: 8px;">Superset de JavaScript que permite tipado estático, mejorando la robustez del código.</td>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>Vite</strong></td>
+    <td style="padding: 8px;">Empaquetador de proyectos frontend extremadamente rápido y moderno.</td>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>CSS3</strong></td>
+    <td style="padding: 8px;">Lenguaje de estilos utilizado para definir la apariencia visual del sitio.</td>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>React Icons</strong></td>
+    <td style="padding: 8px;">Colección de íconos listos para usar dentro de componentes React.</td>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><strong>jsPDF & jspdf-autotable</strong></td>
+    <td style="padding: 8px;">Librerías que permiten generar archivos PDF desde el navegador, útiles para exportar resultados.</td>
+  </tr>
+</table>
 
 ## ⚙️ Instalación y Uso
 
