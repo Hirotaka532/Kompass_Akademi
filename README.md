@@ -1,6 +1,6 @@
 # Kompass Akademi
 
-<img src="/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
+<img src="src/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
 
 Tu brújula hacia el futuro académico.
 
