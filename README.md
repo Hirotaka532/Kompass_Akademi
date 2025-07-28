@@ -42,7 +42,9 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 <br/>
 
-<table style="width:100%; background-color:#f5f5f5; border-collapse:collapse; text-align:center;">
+<div align="center">
+
+<table style="width:90%; background-color:#f5f5f5; border-collapse:collapse; text-align:center;">
   <tr>
     <th style="padding: 8px;">Tecnología</th>
     <th style="padding: 8px;">Descripción</th>
@@ -72,6 +74,8 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
     <td style="padding: 8px;">Librerías que permiten generar archivos PDF desde el navegador, útiles para exportar resultados.</td>
   </tr>
 </table>
+
+</div>
 
 ## ⚙️ Instalación y Uso
 
