@@ -10,7 +10,7 @@
 
 ## 🚀 Resumen del Proyecto
 
-**Kompass Akademi** es una plataforma web integral diseñada para la orientación vocacional. Su objetivo principal es guiar a los estudiantes en la elección de su carrera universitaria, ayudándoles a descubrir sus intereses y aptitudes a través de un test personalizado. Además, ofrece herramientas para explorar y comparar diversas opciones académicas y la posibilidad de contactar a profesionales para un asesoramiento más profundo.
+Es una plataforma web integral diseñada para la orientación vocacional. Su objetivo principal es guiar a los estudiantes en la elección de su carrera universitaria, ayudándoles a descubrir sus intereses y aptitudes a través de un test personalizado. Además, ofrece herramientas para explorar y comparar diversas opciones académicas y la posibilidad de contactar a profesionales para un asesoramiento más profundo.
 
 ## ✨ Características Principales
 
