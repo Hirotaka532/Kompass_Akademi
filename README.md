@@ -1,4 +1,4 @@
-# Kompass Akademi
+# Kompass Akademi - Test Vocacional
 
 <img src="src/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
 
