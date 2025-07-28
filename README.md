@@ -1,6 +1,8 @@
 # Kompass Akademi - Test Vocacional
 
-<img src="src/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
+<div align="center">
+  <img src="src/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
+</div>
 
 Tu brújula hacia el futuro académico.
 
