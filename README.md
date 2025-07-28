@@ -14,10 +14,20 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 ## ✨ Características Principales
 
-|--|--|
-| **Test Vocacional Personalizado:**<br>Un cuestionario interactivo que evalúa tus intereses y aptitudes para sugerir perfiles profesionales y carreras afines. | **Resultados Detallados:**<br>Obtén un análisis de tu perfil principal, porcentajes de afinidad con otras áreas y una lista de carreras universitarias recomendadas. ¡Puedes guardar tus resultados en PDF! |
-| **Explorador de Carreras:**<br>Navega por una amplia base de datos de carreras, con opciones de búsqueda y filtrado por área de estudio y universidad. | **Explorador de Universidades:**<br>Descubre universidades, filtra por tipo (pública/privada) y área, y accede a información detallada sobre sus sedes, carreras y fortalezas. |
-| **Comparador de Carreras:**<br>Selecciona dos carreras y visualiza una tabla comparativa con aspectos clave como duración, campo laboral, salario promedio y requisitos. | **Contacto con Psicóloga:**<br>Accede a un formulario para solicitar una consulta con una psicóloga especializada en orientación vocacional. |
+<table style="width:100%; background-color:#f5f5f5; border-collapse:collapse; text-align:center;">
+  <tr>
+    <td><strong>Test Vocacional Personalizado:</strong><br>Un cuestionario interactivo que evalúa tus intereses y aptitudes para sugerir perfiles profesionales y carreras afines.</td>
+    <td><strong>Resultados Detallados:</strong><br>Obtén un análisis de tu perfil principal, porcentajes de afinidad con otras áreas y una lista de carreras universitarias recomendadas. ¡Puedes guardar tus resultados en PDF!</td>
+  </tr>
+  <tr>
+    <td><strong>Explorador de Carreras:</strong><br>Navega por una amplia base de datos de carreras, con opciones de búsqueda y filtrado por área de estudio y universidad.</td>
+    <td><strong>Explorador de Universidades:</strong><br>Descubre universidades, filtra por tipo (pública/privada) y área, y accede a información detallada sobre sus sedes, carreras y fortalezas.</td>
+  </tr>
+  <tr>
+    <td><strong>Comparador de Carreras:</strong><br>Selecciona dos carreras y visualiza una tabla comparativa con aspectos clave como duración, campo laboral, salario promedio y requisitos.</td>
+    <td><strong>Contacto con Psicóloga:</strong><br>Accede a un formulario para solicitar una consulta con una psicóloga especializada en orientación vocacional.</td>
+  </tr>
+</table>
 
 ## 🛠️ Tecnologías Utilizadas
 
