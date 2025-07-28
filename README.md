@@ -14,7 +14,6 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 ## ✨ Características Principales
 
-| | |
 |--|--|
 | **Test Vocacional Personalizado:**<br>Un cuestionario interactivo que evalúa tus intereses y aptitudes para sugerir perfiles profesionales y carreras afines. | **Resultados Detallados:**<br>Obtén un análisis de tu perfil principal, porcentajes de afinidad con otras áreas y una lista de carreras universitarias recomendadas. ¡Puedes guardar tus resultados en PDF! |
 | **Explorador de Carreras:**<br>Navega por una amplia base de datos de carreras, con opciones de búsqueda y filtrado por área de estudio y universidad. | **Explorador de Universidades:**<br>Descubre universidades, filtra por tipo (pública/privada) y área, y accede a información detallada sobre sus sedes, carreras y fortalezas. |
