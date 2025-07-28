@@ -1,6 +1,6 @@
 # Kompass Akademi
 
-![Kompass Akademi Logo](assets/logo_kompass.png)
+![Kompass Akademi Logo](src/assets/logo_kompass.png)
 
 Tu brújula hacia el futuro académico.
 
