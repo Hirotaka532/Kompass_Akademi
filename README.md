@@ -14,12 +14,11 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 ## ✨ Características Principales
 
-*   **Test Vocacional Personalizado:** Un cuestionario interactivo que evalúa tus intereses y aptitudes para sugerir perfiles profesionales y carreras afines.
-*   **Resultados Detallados:** Obtén un análisis de tu perfil principal, porcentajes de afinidad con otras áreas y una lista de carreras universitarias recomendadas. ¡Puedes guardar tus resultados en PDF!
-*   **Explorador de Carreras:** Navega por una amplia base de datos de carreras, con opciones de búsqueda y filtrado por área de estudio y universidad.
-*   **Explorador de Universidades:** Descubre universidades, filtra por tipo (pública/privada) y área, y accede a información detallada sobre sus sedes, carreras y fortalezas.
-*   **Comparador de Carreras:** Selecciona dos carreras y visualiza una tabla comparativa con aspectos clave como duración, campo laboral, salario promedio y requisitos.
-*   **Contacto con Psicóloga:** Accede a un formulario para solicitar una consulta con una psicóloga especializada en orientación vocacional.
+| | |
+|--|--|
+| **Test Vocacional Personalizado:**<br>Un cuestionario interactivo que evalúa tus intereses y aptitudes para sugerir perfiles profesionales y carreras afines. | **Resultados Detallados:**<br>Obtén un análisis de tu perfil principal, porcentajes de afinidad con otras áreas y una lista de carreras universitarias recomendadas. ¡Puedes guardar tus resultados en PDF! |
+| **Explorador de Carreras:**<br>Navega por una amplia base de datos de carreras, con opciones de búsqueda y filtrado por área de estudio y universidad. | **Explorador de Universidades:**<br>Descubre universidades, filtra por tipo (pública/privada) y área, y accede a información detallada sobre sus sedes, carreras y fortalezas. |
+| **Comparador de Carreras:**<br>Selecciona dos carreras y visualiza una tabla comparativa con aspectos clave como duración, campo laboral, salario promedio y requisitos. | **Contacto con Psicóloga:**<br>Accede a un formulario para solicitar una consulta con una psicóloga especializada en orientación vocacional. |
 
 ## 🛠️ Tecnologías Utilizadas
 
