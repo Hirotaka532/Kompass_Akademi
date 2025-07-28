@@ -42,7 +42,7 @@ Es una plataforma web integral diseñada para la orientación vocacional. Su obj
 
 <br/>
 
-<table style="width:100% align="center"; background-color:#f5f5f5; border-collapse:collapse; text-align:center;">
+<table style="width:100%; background-color:#f5f5f5; border-collapse:collapse; text-align:center;">
   <tr>
     <th style="padding: 8px;">Tecnología</th>
     <th style="padding: 8px;">Descripción</th>
