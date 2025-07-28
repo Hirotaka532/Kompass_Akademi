@@ -86,6 +86,7 @@ Asegúrate de tener [Node.js](https://nodejs.org/) (que incluye npm) instalado e
 ```bash
 git clone https://github.com/Hirotaka532/Kompass_Akademi.git
 cd Kompass_Akademi
+```
 
 Si descargaste el código como un archivo ZIP desde v0.dev, simplemente descomprime el archivo y navega a la carpeta raíz del proyecto en tu terminal.
 
@@ -93,23 +94,23 @@ Si descargaste el código como un archivo ZIP desde v0.dev, simplemente descompr
 
 Una vez en la carpeta raíz del proyecto, instala las dependencias:
 
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
 ### 3. Ejecutar la Aplicación
 
 Inicia el servidor de desarrollo:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
 La aplicación se abrirá automáticamente en tu navegador predeterminado en `http://localhost:5173/` (o una dirección similar que se mostrará en tu terminal).
 
 ## 📂 Estructura del Proyecto
 
-\`\`\`
+```
 kompass-akademi/
 ├── public/
 │   └── assets/
@@ -147,7 +148,7 @@ kompass-akademi/
 ├── tsconfig.json
 ├── tsconfig.node.json
 └── README.md
-\`\`\`
+```
 
 ## 🤝 Contribuciones
 
