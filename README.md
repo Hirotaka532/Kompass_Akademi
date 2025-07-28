@@ -2,9 +2,8 @@
 
 <div align="center">
   <img src="src/assets/logo_kompass.png" alt="Kompass Akademi Logo" width="200"/>
+  Tu brújula hacia el futuro académico.
 </div>
-
-Tu brújula hacia el futuro académico.
 
 ## 🚀 Resumen del Proyecto
 
