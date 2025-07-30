@@ -490,7 +490,7 @@ function App() {
             <button onClick={irAExplorarUniversidades} className="btn-contacto">
               Explorar universidades
             </button>
-            <button onClick={generarPdfResultados} className="btn-contacto">
+            <button onClick={generarPdfResultados} className="btn-pdf">
               Guardar resultados (PDF)
             </button>
           </div>
