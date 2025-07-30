@@ -165,8 +165,8 @@ export const preguntas: Pregunta[] = [
 ]
 
 export const opcionesRespuesta = [
-  { texto: "No va conmigo", valor: 1 },
-  { texto: "No mucho, la verdad", valor: 2 },
-  { texto: "Creo que sí", valor: 3 },
-  { texto: "Claro que sí", valor: 4 },
+  { texto: "No me interesa", valor: 1 },
+  { texto: "No me llama la atención", valor: 2 },
+  { texto: "Me parece interesante", valor: 3 },
+  { texto: "Me interesa", valor: 4 },
 ]
